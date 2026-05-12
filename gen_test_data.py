@@ -1,6 +1,7 @@
 from faker import Faker
 from datetime import datetime,timedelta
 import pandas as pd
+import numpy as np
 Faker.seed(0)
 fake = Faker()
 
@@ -10,7 +11,6 @@ products = [
     {"id": fake.uuid4(), "name": "product3", "price": 30},
     {"id": fake.uuid4(), "name": "product4", "price": 40}
 ]
-
 def gen_orders(datapoints_num, his_days):
     dates = [datetime.now() - timedelta(
         days=fake.random_int(min=0, max=his_days),
